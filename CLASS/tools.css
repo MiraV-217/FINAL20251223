@@ -1,0 +1,180 @@
+@charset "utf-8";
+:root {
+    --primary: #059669;
+    --secondary: #10b981;
+    --accent: #14b8a6;
+    --bg: #ecfdf5;
+    --white: #ffffff;
+    --text: #064e3b;
+    --muted: #047857;
+    --radius: 10px;
+    --shadow: 0 4px 12px rgba(4, 120, 87, 0.16);
+    --transition: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.sub-header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: var(--white);
+    padding: 40px 20px;
+    box-shadow: var(--shadow);
+}
+
+.sub-header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.sub-header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.sub-header p {
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+.sub-main {
+    max-width: 1100px;
+    margin: 30px auto 40px;
+    padding: 0 20px;
+}
+
+.section {
+    margin-bottom: 36px;
+    padding: 22px 24px 26px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 16px;
+    color: var(--primary);
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary), var(--accent));
+    border-radius: 2px;
+}
+
+/* 工具卡片 */
+.tool-grid {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .tool-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.tool-card {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #ecfdf5, #ccfbf1);
+}
+
+.tool-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.tool-card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.tool-card ul {
+    list-style: disc;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.tool-card li + li {
+    margin-top: 4px;
+}
+
+/* 情境整合 */
+.scenario-grid {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .scenario-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.scenario-item {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: #f0fdf4;
+    border-left: 4px solid var(--secondary);
+}
+
+.scenario-item h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.scenario-item p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* 提醒列 */
+.note-list {
+    list-style: disc;
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.note-list li + li {
+    margin-top: 4px;
+}
+
+/* 底部 */
+.sub-footer {
+    text-align: center;
+    padding: 16px 0 24px;
+}
+
+.back-link {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: var(--secondary);
+}

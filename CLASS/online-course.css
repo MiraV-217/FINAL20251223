@@ -1,0 +1,205 @@
+@charset "utf-8";
+:root {
+    --primary: #2563eb;
+    --secondary: #0ea5e9;
+    --accent: #22c55e;
+    --bg: #f3f4f6;
+    --white: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --radius: 10px;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --transition: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* 頂部 */
+.sub-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    padding: 40px 20px;
+    box-shadow: var(--shadow);
+}
+
+.sub-header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.sub-header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.sub-header p {
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+/* 主內容 */
+.sub-main {
+    max-width: 1100px;
+    margin: 30px auto 40px;
+    padding: 0 20px;
+}
+
+.section {
+    margin-bottom: 36px;
+    padding: 22px 24px 26px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 14px;
+    color: var(--primary);
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary), var(--accent));
+    border-radius: 2px;
+}
+
+.section-intro {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+/* 課程卡片 */
+.course-grid {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .course-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.course-card {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+}
+
+.course-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.course-card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.course-card ul {
+    list-style: disc;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.course-card li + li {
+    margin-top: 4px;
+}
+
+/* 介面設計 */
+.ui-grid {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .ui-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.ui-block {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: #f9fafb;
+    border-left: 4px solid var(--secondary);
+}
+
+.ui-block h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.ui-block p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* 支援機制 */
+.support-grid {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .support-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.support-item {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: #ecfdf5;
+    border-left: 4px solid var(--accent);
+}
+
+.support-item h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.support-item p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* 底部 */
+.sub-footer {
+    text-align: center;
+    padding: 16px 0 24px;
+}
+
+.back-link {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: var(--secondary);
+}

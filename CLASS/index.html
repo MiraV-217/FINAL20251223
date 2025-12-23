@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教育網站入口 | 課程與活動介紹</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --light-gray: #ecf0f1;
+            --medium-gray: #95a5a6;
+            --dark-gray: #34495e;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            --border-radius: 8px;
+            --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --box-shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-gray);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            min-height: 100vh;
+            gap: 0;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-gray) 100%);
+            padding: var(--spacing-lg) 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .nav-item {
+            display: block;
+            padding: var(--spacing-md) var(--spacing-lg);
+            color: var(--white);
+            text-decoration: none;
+            border-left: 4px solid transparent;
+            transition: var(--transition);
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--secondary-color);
+            padding-left: calc(var(--spacing-lg) + 4px);
+        }
+
+        .nav-item:active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left-color: var(--accent-color);
+        }
+
+        .main-content {
+            background-color: var(--white);
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+            padding-bottom: var(--spacing-md);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #2980b9 100%);
+            color: var(--white);
+            padding: var(--spacing-2xl) var(--spacing-xl);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+
+        .header-content h1 {
+	font-size: 42px;
+	margin-bottom: var(--spacing-md);
+	font-weight: 800;
+	letter-spacing: 1px;
+	font-family: Baskerville, "Palatino Linotype", Palatino, "Century Schoolbook L", "Times New Roman", serif;
+	color: #214D9C;
+        }
+
+        .header-content p {
+	font-size: 18px;
+	opacity: 0.95;
+	max-width: 600px;
+	margin: 0 auto;
+	color: #FFDB5D;
+	font-family: Baskerville, "Palatino Linotype", Palatino, "Century Schoolbook L", "Times New Roman", serif;
+        }
+
+        .cards-section {
+            padding: var(--spacing-2xl) var(--spacing-xl);
+            background: linear-gradient(to bottom, var(--white), var(--light-gray));
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            box-shadow: var(--box-shadow-hover);
+            transform: translateY(-5px);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--light-gray), #dfe6e9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .card:hover .image-placeholder {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: var(--spacing-lg);
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-body h3 {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        .card-body p {
+            color: var(--text-light);
+            margin-bottom: var(--spacing-md);
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .btn-link {
+            display: inline-block;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-top: auto;
+        }
+
+        .btn-link:hover {
+            color: var(--accent-color);
+            transform: translateX(4px);
+        }
+
+        .content-section {
+            padding: var(--spacing-2xl) var(--spacing-xl);
+            background: var(--white);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .resource-item {
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .resource-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .resource-item h4 {
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .resource-item p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .contact-section {
+            padding: var(--spacing-2xl) var(--spacing-xl);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+        }
+
+        .contact-section .section-title {
+            color: var(--white);
+        }
+
+        .contact-section .section-title::after {
+            background: var(--white);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-2xl);
+            margin-top: var(--spacing-lg);
+        }
+
+        .contact-info h3,
+        .contact-form h3 {
+            font-size: 18px;
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            margin-bottom: var(--spacing-md);
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: var(--spacing-md);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--border-radius);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-submit {
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: var(--accent-color);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .btn-submit:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+.card-image .image-placeholder img {
+	width: 100%;
+	height: auto;
+}
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                height: auto;
+                padding: var(--spacing-md) 0;
+            }
+
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-item {
+                padding: var(--spacing-sm) var(--spacing-md);
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                text-align: center;
+                font-size: 12px;
+            }
+
+            .nav-item:hover {
+                border-left: none;
+                border-bottom-color: var(--secondary-color);
+                padding-left: var(--spacing-md);
+            }
+
+            .header-content h1 {
+                font-size: 28px;
+            }
+
+            .header-content p {
+                font-size: 16px;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-section,
+            .content-section,
+            .contact-section {
+                padding: var(--spacing-xl) var(--spacing-md);
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-item {
+                padding: var(--spacing-sm);
+                font-size: 11px;
+            }
+
+            .header-content h1 {
+                font-size: 22px;
+                margin-bottom: var(--spacing-sm);
+            }
+
+            .header-content p {
+                font-size: 14px;
+            }
+
+            .cards-section,
+            .content-section,
+            .contact-section {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .card-body {
+                padding: var(--spacing-md);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--medium-gray);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-gray);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左側導航菜單 -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                
+				<a href="#activities" class="nav-item">活動介紹</a>
+                <a href="#courses" class="nav-item">課程介紹</a>
+                
+               
+            </nav>
+        </aside>
+
+        <!-- 主要內容區 -->
+        <main class="main-content">
+            <!-- 頂部主題區 -->
+            <section id="nav-intro" class="header-section">
+                <div class="header-content">
+                    <h1>華語冬日學堂</h1>
+                    <h1>Winter Mandarin Academy</h1>
+                  <p>歡迎來到我們的教育平台 探索豐富的課程資源與精彩活動</p>
+                  <p>Welcome to our educational platform,&nbsp;</p>
+                    <p>where you can explore a wealth of courses and exciting activities.&nbsp;</p>
+                </div>
+            </section>
+
+            <!-- 活動卡片區域 -->
+            <section id="activities" class="cards-section">
+                <h2 class="section-title">特色活動</h2>
+                <div class="cards-container">
+                    <article class="card">
+                        <div class="card-image">
+                            <div class="image-placeholder">
+                                <img src="images/class 1.png" width="635" height="343" alt=""/>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3>課堂教學活動&nbsp;Classroom Learning</h3>
+                            <p>探索創意教學與互動學習的結合，打造獨特的教育體驗</p>
+                            <a href="class.html" class="btn-link">了解更多 →</a>
+                      </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-image">
+                            <div class="image-placeholder">
+                                <img src="images/temple cover.jpg" width="960" height="635" alt=""/>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3>廟宇參觀 Temple &amp; Cultural Exploration</h3>
+                          <p>參與多元化的主題活動，拓展視野，深化學習成效</p>
+                            <a href="temple.html" class="btn-link">了解更多 →</a>
+                      </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-image">
+                            <div class="image-placeholder">
+                                <img src="images/market.jpg" width="1200" height="900" alt=""/>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3>傳統市場體驗 Traditional Market Exploration</h3>
+                            <p>透過實踐體驗，將知識轉化為真實的技能與經驗</p>
+                            <a href="market.html" class="btn-link">了解更多 →</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 課程與資源區 -->
+            <section id="courses" class="content-section">
+                <h2 class="section-title">課程資源</h2>
+                <div class="content-grid">
+                    <div class="resource-item">
+                        <h4><a href="online-course.html">線上課程</a></h4>
+                        <p>精選的專業課程內容，由業界專家精心設計</p>
+                    </div>
+                    <div class="resource-item">
+                        <h4><a href="materials.html">教學素材</a></h4>
+                        <p>豐富的教材資源庫，支持多元學習方式</p>
+                    </div>
+                    <div class="resource-item">
+                        <h4><a href="tools.html">互動工具</a></h4>
+                        <p>強大的學習工具，增進學生參與度</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 底部聯絡區 -->
+            <section id="contact" class="contact-section">
+                <h2 class="section-title">聯絡我們</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>聯絡方式</h3>
+                        <p><strong>電話：</strong> +886  03-350-7001</p>
+                        <p><strong>電郵：</strong> mingchuan @education.tw</p>
+                        <p><strong>地址：</strong> 台灣 桃園市 龜山區 德明路5號</p>
+                    </div>
+                    <div class="contact-form">
+                        <h3>快速留言</h3>
+                        <form>
+                            <input type="text" placeholder="您的名字" required>
+                            <input type="email" placeholder="您的信箱" required>
+                            <textarea placeholder="留言內容" rows="4" required></textarea>
+                            <button type="submit" class="btn-submit">發送</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

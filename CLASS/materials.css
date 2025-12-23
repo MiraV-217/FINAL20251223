@@ -1,0 +1,191 @@
+@charset "utf-8";
+:root {
+    --primary: #7c3aed;
+    --secondary: #a855f7;
+    --accent: #f97316;
+    --bg: #f5f3ff;
+    --white: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --radius: 10px;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --transition: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.sub-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    padding: 40px 20px;
+    box-shadow: var(--shadow);
+}
+
+.sub-header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.sub-header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.sub-header p {
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+.sub-main {
+    max-width: 1100px;
+    margin: 30px auto 40px;
+    padding: 0 20px;
+}
+
+.section {
+    margin-bottom: 36px;
+    padding: 22px 24px 26px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 16px;
+    color: var(--primary);
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary), var(--accent));
+    border-radius: 2px;
+}
+
+/* 素材卡片 */
+.material-grid {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .material-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.material-card {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #fdfbff, #e9d5ff);
+}
+
+.material-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.material-card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.material-card ul {
+    list-style: disc;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.material-card li + li {
+    margin-top: 4px;
+}
+
+/* 使用建議 */
+.tips-grid {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .tips-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.tip-item {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: #f9fafb;
+    border-left: 4px solid var(--secondary);
+}
+
+.tip-item h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.tip-item p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* 範例素材 */
+.example-list {
+    display: grid;
+    gap: 14px;
+}
+
+.example-item {
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: #fef3c7;
+    border-left: 4px solid var(--accent);
+}
+
+.example-item h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.example-item p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* 底部 */
+.sub-footer {
+    text-align: center;
+    padding: 16px 0 24px;
+}
+
+.back-link {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: var(--secondary);
+}
